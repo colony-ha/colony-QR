@@ -6,7 +6,8 @@
   const SESSION_KEY = "zino_colony_qr_session_v1";
   const HISTORY_KEY = "zino_colony_qr_history_v1";
   function getLanguageCopy() {
-    let saved = ""; try { saved = localStorage.getItem("colony_qr_language") || ""; } catch (_) {}\n    const pageLang = (document.documentElement.lang || "en").toLowerCase();\n    const lang = (["ar","fr","en"].includes(saved) ? saved : pageLang).toLowerCase();
+    let saved = ""; try { saved = localStorage.getItem("colony_qr_language") || ""; } catch (_) {}
+    const pageLang = (document.documentElement.lang || "en").toLowerCase();\n    const lang = (["ar","fr","en"].includes(saved) ? saved : pageLang).toLowerCase();
     if (lang.startsWith("ar")) return {lang:"ar",dir:"rtl",status:"مساعد COLONY QR",welcome:"مرحباً! أنا زينو، مساعد COLONY QR. كيف نقدر نعاونك في رموز QR والصفحات الرقمية؟",placeholder:"اكتب رسالتك هنا...",send:"إرسال",foot:"ZINO AI by COLONY",error:"تعذر الاتصال حالياً. تحقق من اتصالك وحاول مجدداً.",failed:"لم أتمكن من الحصول على إجابة.",busy:"زينو يكتب..."};
     if (lang.startsWith("fr")) return {lang:"fr",dir:"ltr",status:"Assistant COLONY QR",welcome:"Bonjour ! Je suis Zino, l’assistant de COLONY QR. Comment puis-je vous aider avec les QR codes et les pages digitales ?",placeholder:"Écrivez votre message...",send:"Envoyer",foot:"ZINO AI by COLONY",error:"Connexion impossible pour le moment. Vérifiez votre connexion puis réessayez.",failed:"Je n’ai pas pu obtenir de réponse.",busy:"Zino écrit..."};
     return {lang:"en",dir:"ltr",status:"COLONY QR assistant",welcome:"Hello! I'm Zino, the COLONY QR assistant. How can I help with QR codes and digital pages?",placeholder:"Type your message...",send:"Send",foot:"ZINO AI by COLONY",error:"Connection unavailable. Please try again shortly.",failed:"I couldn't get a reply.",busy:"Zino is typing..."};
@@ -78,7 +79,8 @@
     root.querySelector(".zino-footnote").textContent = next.foot;
     if (history.length === 0 && messages.children.length === 1) messages.firstElementChild.textContent = next.welcome;
   }
-  new MutationObserver(syncLanguage).observe(document.documentElement, {attributes:true, attributeFilter:["lang","dir"]});\n  window.addEventListener("storage", event => { if (event.key === "colony_qr_language") syncLanguage(); });
+  new MutationObserver(syncLanguage).observe(document.documentElement, {attributes:true, attributeFilter:["lang","dir"]});
+  window.addEventListener("storage", event => { if (event.key === "colony_qr_language") syncLanguage(); });
   form.addEventListener("submit", async event => {
     event.preventDefault();
     const message = input.value.trim(); if (!message || send.disabled) return;

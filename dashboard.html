@@ -17,6 +17,7 @@
 @media(max-width:560px){.stats{grid-template-columns:1fr}.welcome{align-items:flex-start;flex-direction:column}.quick{grid-template-columns:1fr 1fr}.topbar{padding:0 15px}.content{padding:23px 15px}.nav a{font-size:12px}.nav .ico{display:none}}
 [dir=rtl] body{font-family:Cairo,"DM Sans",sans-serif}[dir=rtl] .sidebar{border-right:0;border-left:1px solid var(--line)}[dir=rtl] .stathead{flex-direction:row-reverse}
 </style>
+  <link rel="stylesheet" href="assets/zino-widget.css?v=20261212-1">
 </head>
 <body>
 <div class="app">
@@ -139,5 +140,6 @@ $("sendExtensionRequest")?.addEventListener("click",sendExtensionRequest);
 $("logout").addEventListener("click",async()=>{const b=$("logout");b.disabled=true;try{await fetch(API+"/api/auth/logout",{method:"POST",credentials:"include"});}finally{location.replace("auth.html");}});
 $("language").value=lang;applyLanguage();loadAccount();
 </script>
+  <script src="assets/zino-widget.js?v=20261212-1" defer></script>
 </body>
 </html>

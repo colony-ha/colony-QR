@@ -13,6 +13,7 @@
 @media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.heading{align-items:flex-start;flex-direction:column}.wrap{padding:22px 14px}.top{padding:12px 14px}}
 @media(max-width:450px){.stats{grid-template-columns:1fr 1fr}.stat{padding:13px}.stat strong{font-size:23px}.top{align-items:flex-start;flex-direction:column}.actions{width:100%;justify-content:space-between}}
 </style>
+  <link rel="stylesheet" href="assets/zino-widget.css?v=20261212-1">
 </head>
 <body>
 <header class="top">
@@ -161,5 +162,6 @@ $("logout").onclick=async()=>{try{await fetch(API+"/api/auth/logout",{method:"PO
 async function init(){setLang();try{const d=await api("/api/auth/me");currentUser=d.user;if(!currentUser||currentUser.role!=="super_admin"){location.replace("dashboard.html");return;}$("adminIdentity").textContent=currentUser.email;await refreshAll();}catch(e){if(!["auth","forbidden"].includes(e.message))showMessage(t("failed"));}}
 init();
 </script>
+  <script src="assets/zino-widget.js?v=20261212-1" defer></script>
 </body>
 </html>

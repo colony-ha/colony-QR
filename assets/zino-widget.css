@@ -1,0 +1,25 @@
+#zino-widget{--zino-gold:#d9a943;--zino-gold2:#f7d77e;--zino-bg:#080705;--zino-panel:#14100a;--zino-line:#6d5126;--zino-text:#fff2d5;font-family:Arial,Tahoma,sans-serif;position:relative;z-index:99990;color:var(--zino-text)}
+#zino-launcher{position:fixed;right:24px;bottom:24px;width:66px;height:66px;border:2px solid var(--zino-gold2);border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff8dc,#d6b35e 35%,#17110a 72%);box-shadow:0 5px 28px #000b,0 0 18px #d9a94366;display:grid;place-items:center;cursor:pointer;padding:0}
+#zino-launcher img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.zino-avatar{overflow:hidden}.zino-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+#zino-launcher:after{content:"";position:absolute;right:2px;top:2px;width:11px;height:11px;background:#38c878;border:2px solid #090704;border-radius:50%}
+#zino-panel{position:fixed;right:24px;bottom:102px;width:min(390px,calc(100vw - 32px));height:min(590px,calc(100vh - 130px));background:#090806;border:1px solid #98702e;border-radius:20px;box-shadow:0 18px 65px #000c,0 0 28px #d9a94324;display:none;overflow:hidden;flex-direction:column}
+#zino-panel.zino-open{display:flex}
+.zino-head{height:68px;flex:0 0 68px;background:linear-gradient(110deg,#211809,#090806);border-bottom:1px solid #59421f;display:flex;align-items:center;padding:0 15px;gap:11px}
+.zino-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#c9c5bb 55%,#a67c31);color:#17120b;border:1px solid var(--zino-gold2);font-weight:900;font-size:21px}
+.zino-headcopy{min-width:0;flex:1}.zino-headcopy strong{display:block;color:#f5d27b;font-size:15px;letter-spacing:.5px}.zino-headcopy small{display:block;color:#bca77e;font-size:11px;margin-top:4px}
+#zino-close{border:0;background:transparent;color:#e9d5a9;font-size:25px;cursor:pointer;width:34px;height:34px}
+#zino-messages{flex:1;overflow:auto;padding:16px 13px;display:flex;flex-direction:column;gap:11px;scroll-behavior:smooth}
+.zino-message{max-width:88%;padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.zino-message.bot{align-self:flex-start;background:#1a150d;border:1px solid #4f3c1c;color:#f6e8c8;border-bottom-left-radius:4px}
+.zino-message.user{align-self:flex-end;background:linear-gradient(120deg,#b9852f,#e4bd66);color:#1a1206;border-bottom-right-radius:4px}
+.zino-message.pending{opacity:.7;font-style:italic}.zino-message strong{color:#f7d77e;font-weight:700}
+.zino-message ul{margin:5px 0;padding-inline-start:20px}.zino-message li{margin:3px 0}.zino-message a{color:#f7d77e;text-decoration:underline;text-underline-offset:2px}
+.zino-message code{padding:2px 5px;border-radius:5px;background:#090705;color:#f7d77e;font-family:Consolas,monospace;font-size:.92em}
+.zino-compose{display:flex;gap:8px;padding:11px;border-top:1px solid #4e3b1c;background:#100d08}
+#zino-input{flex:1;min-width:0;resize:none;overflow-y:auto;max-height:100px;min-height:42px;padding:11px 12px;border:1px solid #66502b;border-radius:12px;background:#080705;color:#fff2d5;font:inherit;font-size:13px;outline:none}
+#zino-input:focus{border-color:var(--zino-gold2)}
+#zino-send{width:44px;min-width:44px;border:0;border-radius:12px;background:linear-gradient(135deg,#f7d77e,#b47b25);color:#211606;font-size:19px;font-weight:bold;cursor:pointer}
+#zino-send:disabled{opacity:.5;cursor:wait}.zino-footnote{text-align:center;font-size:10px;color:#8d7958;padding:0 8px 8px;background:#100d08}
+#zino-widget[dir=rtl] .zino-message.bot{align-self:flex-start}#zino-widget[dir=rtl] .zino-message.user{align-self:flex-end}
+@media(max-width:640px){#zino-launcher{right:17px;bottom:17px;width:60px;height:60px}#zino-panel,#zino-panel.zino-open{inset:0;width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0;bottom:auto;right:auto}.zino-head{height:72px;flex-basis:72px;padding-top:env(safe-area-inset-top)}#zino-messages{padding:17px 14px}.zino-compose{padding-bottom:calc(11px + env(safe-area-inset-bottom))}}
